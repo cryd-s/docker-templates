@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CommunityApplications>
+  <Profile>Templates for Backup Butler for Unraid®, an app that backs up the folders, Docker containers and virtual machines of your server and brings them back when you need them. The source code is at https://github.com/cryd-s/backup-butler. Unraid® is a registered trademark of Lime Technology, Inc. This application is not affiliated with, endorsed, or sponsored by Lime Technology, Inc.</Profile>
+  <Icon>https://raw.githubusercontent.com/cryd-s/docker-templates/main/icon.png</Icon>
+  <WebPage>https://github.com/cryd-s/backup-butler</WebPage>
+  <Forum>https://github.com/cryd-s/backup-butler/issues</Forum>
+</CommunityApplications>

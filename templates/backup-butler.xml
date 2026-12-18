@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>Backup-Butler</Name>
+  <Repository>ghcr.io/cryd-s/backup-butler:latest</Repository>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/cryd-s/backup-butler/issues</Support>
+  <Project>https://github.com/cryd-s/backup-butler</Project>
+  <Overview>Backup Butler for Unraid® sichert die Ordner, Docker-Container und virtuellen Maschinen deines Servers verschlüsselt an einen Ort deiner Wahl: eine Platte oder Freigabe im Server, eine USB-Platte, ein NAS, einen SFTP-Server, einen S3-Speicher, OneDrive oder Google Drive. Du bedienst die App im Browser und holst Dateien mit wenigen Klicks zurück. Das ist eine Beta: Die App ist neu und bisher nur auf einem Server zu Hause erprobt. Verlass dich noch nicht allein auf sie, und melde Probleme bitte als Issue auf GitHub. Beachte bitte, was der Container erreichen darf: Er liest und schreibt alle deine Freigaben (/mnt), und über die Sockets von Docker und libvirt kann er alle deine Container und VMs anhalten und starten. Er ist nicht privilegiert. Wer sich an der App anmelden kann, steuert deinen Server. Wähle deshalb ein starkes Passwort und stelle die App nicht ohne HTTPS ins Internet.
+
+Backup Butler for Unraid® backs up the folders, Docker containers and virtual machines of your server, encrypted, to a place of your choice: a drive or share on the server, a USB drive, a NAS, an SFTP server, S3 storage, OneDrive or Google Drive. You use it in the browser and bring files back with a few clicks. This is a beta: the app is new and has so far been tried on one home server only. Do not rely on it alone yet, and please report problems as an issue on GitHub. Please note what the container may reach: it reads and writes all your shares (/mnt), and through the Docker and libvirt sockets it can stop and start all your containers and VMs. It is not privileged. Whoever can sign in to the app controls your server, so choose a strong password and do not expose the app to the internet without HTTPS. Unraid® is a registered trademark of Lime Technology, Inc. This application is not affiliated with, endorsed, or sponsored by Lime Technology, Inc.</Overview>
+  <Category>Backup:</Category>
+  <Beta>true</Beta>
+  <WebUI>http://[IP]:[PORT:8484]/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/cryd-s/docker-templates/main/templates/backup-butler.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/cryd-s/docker-templates/main/icon.png</Icon>
+  <Screenshot>https://raw.githubusercontent.com/cryd-s/docker-templates/main/screenshots/01-overview.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/cryd-s/docker-templates/main/screenshots/02-groups.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/cryd-s/docker-templates/main/screenshots/03-restore.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/cryd-s/docker-templates/main/screenshots/04-schedule.png</Screenshot>
+  <ExtraParams>--restart=unless-stopped</ExtraParams>
+  <PostArgs/>
+  <CPUset/>
+  <DateInstalled/>
+  <DonateText/>
+  <DonateLink/>
+  <Requires/>
+  <Config Name="Weboberfläche / Web interface" Target="8484" Default="8484" Mode="tcp" Description="Der Port, unter dem du die Weboberfläche im Browser öffnest. / The port on which you open the web interface in your browser." Type="Port" Display="always" Required="true" Mask="false">8484</Config>
+  <Config Name="Daten der App / App data" Target="/config" Default="/mnt/user/appdata/backup-butler" Mode="rw" Description="Hier speichert die App ihr Konto, ihre Einstellungen, das Backup-Passwort und den Notfallschlüssel. / Where the app keeps its account, its settings, the backup password and the emergency key." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/backup-butler</Config>
+  <Config Name="Alle Laufwerke / All drives" Target="/mnt" Default="/mnt" Mode="rw,slave" Description="Damit kann die App alle Ordner und Freigaben deines Servers lesen und schreiben. / Lets the app read and write all folders and shares of your server." Type="Path" Display="always" Required="true" Mask="false">/mnt</Config>
+  <Config Name="Docker" Target="/var/run/docker.sock" Default="/var/run/docker.sock" Mode="rw" Description="Damit kann die App Docker-Container erfassen, anhalten und wieder starten. / Lets the app list, stop and start your Docker containers." Type="Path" Display="always" Required="true" Mask="false">/var/run/docker.sock</Config>
+  <Config Name="VM-Verwaltung / VM management" Target="/var/run/libvirt" Default="/var/run/libvirt" Mode="rw" Description="Damit kann die App virtuelle Maschinen erfassen, anhalten und wieder starten. / Lets the app list, shut down and start your virtual machines." Type="Path" Display="always" Required="true" Mask="false">/var/run/libvirt</Config>
+  <Config Name="Unraid-Vorlagen / Unraid templates" Target="/boot/config/plugins/dockerMan/templates-user" Default="/boot/config/plugins/dockerMan/templates-user" Mode="rw" Description="Hier liegen die Vorlagen deiner Docker-Container, damit sie sich wiederherstellen lassen. / Where the templates of your Docker containers are kept, so that they can be restored." Type="Path" Display="always" Required="true" Mask="false">/boot/config/plugins/dockerMan/templates-user</Config>
+  <Config Name="Demo-Modus / Demo mode" Target="DEMO" Default="" Mode="" Description="Auf 1 setzen, dann zeigt die App Beispieldaten und fasst deine echten Daten nicht an. / Set to 1 and the app shows example data and does not touch your real data." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Anmeldung zurücksetzen / Reset sign-in" Target="RESET_LOGIN" Default="" Mode="" Description="Nur wenn du das Passwort deines Kontos vergessen hast: Trage einen beliebigen Wert ein. Beim nächsten Start wird das Konto gelöscht (nur Benutzername und Passwort) und du legst es neu an. Deine Backups, das Backup-Passwort, der Notfallschlüssel, die Ziele und das Protokoll bleiben erhalten. Leere die Variable danach wieder. / Only if you forgot the password of your account: enter any value, and at the next start the account (user name and password only) is deleted and you create it again. Your backups, backup password, emergency key, destinations and log are kept. Empty the variable afterwards." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Reverse Proxy" Target="TRUST_PROXY" Default="" Mode="" Description="Nur auf 1 setzen, wenn die App hinter genau einem Reverse Proxy läuft. Sie nimmt dann die Adresse des Besuchers aus dem, was dieser Proxy meldet. Leer lassen, wenn du die App direkt über ihre Adresse und ihren Port öffnest. / Set to 1 only if the app runs behind exactly one reverse proxy. It then takes the visitor's address from what this proxy reports. Leave empty if you open the app directly by its address and port." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Erlaubte Namen / Allowed names" Target="ALLOWED_HOSTS" Default="" Mode="" Description="Weitere Namen, unter denen die App im Browser erreichbar sein darf, durch Komma getrennt. / More names under which the app may be reached in the browser, separated by commas." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+</Container>
