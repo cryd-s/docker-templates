@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <Container version="2">
   <Name>Backup-Butler</Name>
-  <Repository>ghcr.io/cryd-s/backup-butler:latest</Repository>
+  <Repository>cryd/backup-butler:latest</Repository>
   <Network>bridge</Network>
   <MyIP/>
   <Shell>sh</Shell>

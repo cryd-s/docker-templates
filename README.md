@@ -5,7 +5,7 @@ its source code and its documentation are in [cryd-s/backup-butler](https://gith
 
 *Unraid® is a registered trademark of Lime Technology, Inc. This application is not affiliated with, endorsed, or sponsored by Lime Technology, Inc.*
 
-- `templates/backup-butler.xml`: the template (image `ghcr.io/cryd-s/backup-butler:latest`). Its description and its settings are written in German first, then in English.
+- `templates/backup-butler.xml`: the template (image `cryd/backup-butler:latest`). Its description and its settings are written in German first, then in English.
 - `ca_profile.xml`: the description of this repository for Community Applications.
 - `icon.png`: the icon of the app.
 - `screenshots/`: the pictures of the app that the store shows. They were made with the demo mode of the app, so they show example data.
