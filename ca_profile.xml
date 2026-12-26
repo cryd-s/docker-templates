@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CommunityApplications>
-  <Profile>Templates by cryd-s. Backup Butler for Unraid® backs up the folders, Docker containers and virtual machines of your server and brings them back when you need them (https://github.com/cryd-s/backup-butler). Readarr-OpenLibrary is a community fork of the retired ebook and audiobook manager Readarr that gets its book data from Open Library or Hardcover (https://github.com/cryd-s/Readarr); it is not affiliated with the Readarr or Servarr team. Unraid® is a registered trademark of Lime Technology, Inc. These applications are not affiliated with, endorsed, or sponsored by Lime Technology, Inc.</Profile>
+  <Profile>Templates by cryd-s. Backup Butler for Unraid® backs up the folders, Docker containers and virtual machines of your server and brings them back when you need them (https://github.com/cryd-s/backup-butler). The Readarr template installs a community fork of the retired ebook and audiobook manager Readarr that gets its book data from Open Library or Hardcover (https://github.com/cryd-s/Readarr); it is not affiliated with the Readarr or Servarr team. Unraid® is a registered trademark of Lime Technology, Inc. These applications are not affiliated with, endorsed, or sponsored by Lime Technology, Inc.</Profile>
   <Icon>https://raw.githubusercontent.com/cryd-s/docker-templates/main/icon.png</Icon>
   <WebPage>https://github.com/cryd-s</WebPage>
   <Forum>https://github.com/cryd-s/backup-butler/issues</Forum>

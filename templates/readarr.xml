@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <Container version="2">
-  <Name>Readarr-OpenLibrary</Name>
+  <Name>Readarr</Name>
   <Repository>ghcr.io/cryd-s/readarr:latest</Repository>
   <Registry>https://github.com/cryd-s/Readarr/pkgs/container/readarr</Registry>
   <Network>bridge</Network>
