@@ -8,7 +8,7 @@ This repository holds the templates of two apps for Community Applications, the 
 *Unraid® is a registered trademark of Lime Technology, Inc. This application is not affiliated with, endorsed, or sponsored by Lime Technology, Inc.*
 
 - `templates/backup-butler.xml`: the template (image `cryd/backup-butler:latest`). Its description and its settings are written in German first, then in English.
-- `templates/readarr.xml`: the template of Readarr (image `ghcr.io/cryd-s/readarr:latest`).
+- `templates/readarr.xml`: the template of Readarr (image `cryd/readarr:latest`).
 - `icons/readarr.png`: the icon of Readarr, the logo of the Readarr project.
 - `ca_profile.xml`: the description of this repository for Community Applications.
 - `icon.png`: the icon of Backup Butler.
